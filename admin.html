@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — Next Page Resize</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <svg class="brand-svg-logo" viewBox="0 0 120 96" aria-hidden="true">
+          <rect x="6" y="6" width="76" height="62" rx="14" ry="14" fill="#ffffff" stroke="#000000" stroke-width="5"/>
+          <path d="M16 54 L16 20 Q16 14 23 14 L64 14" fill="none" stroke="#ff0a0a" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M22 61 L64 61" fill="none" stroke="#ff0a0a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M29 22 C27 38, 36 45, 48 45 L48 53 L64 41 L48 29 L48 37 C40 37, 34 32, 29 22 Z" fill="#ff0a0a" stroke="#000000" stroke-width="3.2" stroke-linejoin="round"/>
+          <rect x="64" y="38" width="50" height="50" rx="12" ry="12" fill="#ffffff" stroke="#000000" stroke-width="5"/>
+          <path d="M72 74 L72 51 Q72 46 78 46 L102 46" fill="none" stroke="#ff0a0a" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M77 81 L100 81 Q107 81 107 73 L107 58" fill="none" stroke="#ff0a0a" stroke-width="3.6" stroke-linecap="round"/>
+          <circle cx="80" cy="61" r="4" fill="#000000"/><circle cx="98" cy="61" r="4" fill="#000000"/>
+          <path d="M79 70 Q89 80 99 70" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Next Page <span>Resize</span></span>
+      </a>
+      <a href="index.html" class="auth-nav-btn">← Back to Site</a>
+    </div>
+  </header>
+
+  <main class="page-wrap" style="max-width:920px;">
+    <!-- Admin Sign-In Gate -->
+    <div id="adminLoginCard" class="page-card" style="max-width:440px;margin:32px auto;">
+      <h1 style="font-size:1.5rem;margin-bottom:6px;">Admin Login</h1>
+      <p style="margin-bottom:18px;font-size:0.88rem;">Restricted strictly to the authorized administrator account.</p>
+
+      <div id="adminAlert" class="auth-alert hidden" role="alert"></div>
+
+      <button type="button" class="google-btn" id="adminGoogleBtn">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/>
+          <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+          <path fill="#4CAF50" d="M24 44c5.2 0 10-2 13.6-5.2l-6.3-5.2C29.3 35.1 26.8 36 24 36c-5.3 0-9.7-3.4-11.3-8.1l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+          <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4 5.5l6.3 5.2C41.4 35.2 44 30.1 44 24c0-1.3-.1-2.4-.4-3.5z"/>
+        </svg>
+        Sign in with Google
+      </button>
+
+      <div class="or-divider">or email login</div>
+
+      <form id="adminLoginForm" class="auth-form" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="adminEmail">Admin Email</label>
+          <input type="email" id="adminEmail" class="input" placeholder="Admin email" autocomplete="email" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="adminPassword">
+            Password
+            <span id="adminTriesLeft" style="font-size:0.75rem;color:var(--text-muted);">10/10 tries left</span>
+          </label>
+          <input type="password" id="adminPassword" class="input" placeholder="Enter password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block" id="adminSubmitBtn">Sign In to Admin Panel</button>
+      </form>
+      <p class="security-note">Protected by Firebase Auth, verified email check &amp; 10-attempt / 10-minute lockout.</p>
+    </div>
+
+    <!-- Admin Dashboard (Hidden until authorized admin signs in) -->
+    <div id="adminDashboard" class="page-card hidden">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+        <div>
+          <span class="badge-new" style="background:#10b981;margin-bottom:6px;">ADMIN ACCESS</span>
+          <h1 style="margin:0;">Next Page Resize Dashboard</h1>
+          <small id="adminWho" style="color:var(--text-muted);"></small>
+        </div>
+        <button type="button" class="btn btn-danger-soft" id="adminLogoutBtn">Sign Out</button>
+      </div>
+
+      <div class="admin-stats-grid">
+        <div class="admin-stat">
+          <small>Site Plan Mode</small>
+          <strong id="statSiteMode" style="color:#34d399;">All Free</strong>
+        </div>
+        <div class="admin-stat">
+          <small>Guest Max Size</small>
+          <strong id="statGuestMb">10 MB</strong>
+        </div>
+        <div class="admin-stat">
+          <small>Signed-In Max Size</small>
+          <strong id="statUserMb">50 MB</strong>
+        </div>
+        <div class="admin-stat">
+          <small>Pricing Launch</small>
+          <strong style="color:#f59e0b;">Coming Soon</strong>
+        </div>
+      </div>
+
+      <h2>Future Pricing &amp; Limits Config (Firestore-Ready)</h2>
+      <p style="font-size:0.88rem;">Abhi saari site <strong>Free</strong> hai. Jab future me paid plans on karne hon, aap yahan se config save kar sakte hain (<code>settings/site</code> document in Firestore — protected by <code>isAdmin()</code> rules).</p>
+      <form id="adminConfigForm" class="auth-form" style="max-width:480px;margin:14px 0 26px;">
+        <div class="field-group">
+          <label class="field-label" for="cfgPricingMode">Pricing Mode</label>
+          <select id="cfgPricingMode" class="select">
+            <option value="free">All Free (Current)</option>
+            <option value="freemium">Freemium (Pro Coming Soon / Future)</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="cfgGuestMb">Guest Limit (MB)</label>
+            <input type="number" id="cfgGuestMb" class="input" min="1" max="100" value="10">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="cfgUserMb">Signed-In Limit (MB)</label>
+            <input type="number" id="cfgUserMb" class="input" min="1" max="200" value="50">
+          </div>
+        </div>
+        <div id="adminSaveAlert" class="auth-alert hidden"></div>
+        <button type="submit" class="btn btn-primary" id="adminSaveCfgBtn">Save Settings to Firestore</button>
+      </form>
+
+      <h2>Quick Consoles</h2>
+      <div class="admin-links-grid">
+        <a href="https://console.firebase.google.com/project/next-page-resize/overview" target="_blank" rel="noopener" class="btn btn-secondary" style="text-decoration:none;color:#fff;">Firebase Console ↗</a>
+        <a href="https://console.firebase.google.com/project/next-page-resize/authentication/users" target="_blank" rel="noopener" class="btn btn-secondary" style="text-decoration:none;color:#fff;">Manage Users ↗</a>
+        <a href="https://www.google.com/adsense/start/" target="_blank" rel="noopener" class="btn btn-secondary" style="text-decoration:none;color:#fff;">Google AdSense ↗</a>
+        <a href="https://search.google.com/search-console" target="_blank" rel="noopener" class="btn btn-secondary" style="text-decoration:none;color:#fff;">Search Console ↗</a>
+        <a href="https://analytics.google.com/" target="_blank" rel="noopener" class="btn btn-secondary" style="text-decoration:none;color:#fff;">Google Analytics ↗</a>
+        <a href="https://github.com/imgresizer/resizersite" target="_blank" rel="noopener" class="btn btn-secondary" style="text-decoration:none;color:#fff;">GitHub Repo ↗</a>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const ADMIN_EMAIL = "paswanvive@gmail.com";
+    const MAX_TRIES = 10;
+    const LOCK_MS = 10 * 60 * 1000;
+    const LOCK_KEY = "npr_admin_lock_v1";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBCTL9oxgGeXjB_05IRzITLuqWkuygFt3w",
+      authDomain: "next-page-resize.firebaseapp.com",
+      projectId: "next-page-resize",
+      storageBucket: "next-page-resize.firebasestorage.app",
+      messagingSenderId: "429924683300",
+      appId: "1:429924683300:web:0c04609e9ac24bd50452b1",
+      measurementId: "G-PVBV2WK89C"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+
+    const q = (id) => document.getElementById(id);
+    const loginCard = q("adminLoginCard");
+    const dashboard = q("adminDashboard");
+    const alertBox = q("adminAlert");
+    const saveAlert = q("adminSaveAlert");
+
+    function showAlert(el, msg, type = "error") {
+      el.textContent = msg;
+      el.className = `auth-alert ${type}`;
+      el.classList.remove("hidden");
+    }
+
+    function readLock() {
+      try {
+        const r = JSON.parse(localStorage.getItem(LOCK_KEY) || "{}");
+        if (r.lockedUntil && Date.now() >= r.lockedUntil) { localStorage.removeItem(LOCK_KEY); return { count: 0, lockedUntil: 0 }; }
+        return { count: Number(r.count) || 0, lockedUntil: Number(r.lockedUntil) || 0 };
+      } catch { return { count: 0, lockedUntil: 0 }; }
+    }
+    function saveLock(r) { try { localStorage.setItem(LOCK_KEY, JSON.stringify(r)); } catch {} }
+    function fmt(ms) { const s = Math.max(0, Math.ceil(ms / 1000)); return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }
+
+    function refreshLock() {
+      const r = readLock();
+      if (r.lockedUntil > Date.now()) {
+        q("adminSubmitBtn").disabled = true;
+        q("adminTriesLeft").textContent = `Locked ${fmt(r.lockedUntil - Date.now())}`;
+        showAlert(alertBox, `Too many failed attempts. Locked for ${fmt(r.lockedUntil - Date.now())}.`, "warn");
+        return true;
+      }
+      q("adminSubmitBtn").disabled = false;
+      q("adminTriesLeft").textContent = `${Math.max(0, MAX_TRIES - r.count)}/${MAX_TRIES} tries left`;
+      return false;
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        loginCard.classList.remove("hidden");
+        dashboard.classList.add("hidden");
+        refreshLock();
+        return;
+      }
+      const email = (user.email || "").toLowerCase();
+      if (email !== ADMIN_EMAIL || !user.emailVerified) {
+        await signOut(auth);
+        loginCard.classList.remove("hidden");
+        dashboard.classList.add("hidden");
+        showAlert(alertBox, "Access denied. This panel is strictly for the verified admin account only.", "error");
+        return;
+      }
+      localStorage.removeItem(LOCK_KEY);
+      loginCard.classList.add("hidden");
+      dashboard.classList.remove("hidden");
+      q("adminWho").textContent = `Signed in as ${user.email}`;
+
+      // Load Firestore settings if present
+      try {
+        const snap = await getDoc(doc(db, "settings", "site"));
+        if (snap.exists()) {
+          const d = snap.data();
+          if (d.pricingMode) q("cfgPricingMode").value = d.pricingMode;
+          if (d.guestMaxMb) q("cfgGuestMb").value = d.guestMaxMb;
+          if (d.userMaxMb) q("cfgUserMb").value = d.userMaxMb;
+          q("statSiteMode").textContent = d.pricingMode === "freemium" ? "Freemium" : "All Free";
+          q("statGuestMb").textContent = `${d.guestMaxMb || 10} MB`;
+          q("statUserMb").textContent = `${d.userMaxMb || 50} MB`;
+        }
+      } catch {}
+    });
+
+    q("adminGoogleBtn").addEventListener("click", async () => {
+      alertBox.classList.add("hidden");
+      try { await signInWithPopup(auth, provider); }
+      catch (err) { showAlert(alertBox, err && err.code === "auth/unauthorized-domain" ? "Add imageresize.dpdns.org in Firebase Authorized domains." : "Google sign-in failed.", "error"); }
+    });
+
+    q("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (refreshLock()) return;
+      alertBox.classList.add("hidden");
+      const email = (q("adminEmail").value || "").trim().toLowerCase();
+      const pwd = q("adminPassword").value || "";
+      try {
+        await signInWithEmailAndPassword(auth, email, pwd);
+        q("adminPassword").value = "";
+      } catch {
+        const r = readLock();
+        r.count += 1;
+        if (r.count >= MAX_TRIES) r.lockedUntil = Date.now() + LOCK_MS;
+        saveLock(r);
+        q("adminPassword").value = "";
+        if (!refreshLock()) showAlert(alertBox, `Invalid credentials. ${Math.max(0, MAX_TRIES - r.count)} attempts left.`, "error");
+      }
+    });
+
+    q("adminLogoutBtn").addEventListener("click", () => signOut(auth));
+
+    q("adminConfigForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        pricingMode: q("cfgPricingMode").value,
+        guestMaxMb: Math.max(1, Math.min(100, Number(q("cfgGuestMb").value) || 10)),
+        userMaxMb: Math.max(1, Math.min(200, Number(q("cfgUserMb").value) || 50)),
+        updatedAt: serverTimestamp()
+      };
+      try {
+        await setDoc(doc(db, "settings", "site"), payload, { merge: true });
+        q("statSiteMode").textContent = payload.pricingMode === "freemium" ? "Freemium" : "All Free";
+        q("statGuestMb").textContent = `${payload.guestMaxMb} MB`;
+        q("statUserMb").textContent = `${payload.userMaxMb} MB`;
+        showAlert(saveAlert, "Settings saved securely to Firestore!", "success");
+      } catch (err) {
+        showAlert(saveAlert, "Could not save. Publish the updated firestore.rules first.", "error");
+      }
+    });
+
+    setInterval(() => { if (!loginCard.classList.contains("hidden") && readLock().lockedUntil > Date.now()) refreshLock(); }, 1000);
+  </script>
+</body>
+</html>
