@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" role="img" aria-label="Next Page Resize Logo">
+  <!-- Large Outer Rounded Frame -->
+  <rect x="6" y="6" width="76" height="62" rx="14" ry="14" fill="#ffffff" stroke="#000000" stroke-width="5"/>
+  <!-- Red Inner Highlight Accent (Large Frame) -->
+  <path d="M16 54 L16 20 Q16 14 23 14 L64 14" fill="none" stroke="#ff0a0a" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M22 61 L64 61" fill="none" stroke="#ff0a0a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Curved Red Resize Arrow -->
+  <path d="M29 22 C27 38, 36 45, 48 45 L48 53 L64 41 L48 29 L48 37 C40 37, 34 32, 29 22 Z" fill="#ff0a0a" stroke="#000000" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Small Smiling Square Frame -->
+  <rect x="64" y="38" width="50" height="50" rx="12" ry="12" fill="#ffffff" stroke="#000000" stroke-width="5"/>
+  <!-- Red Inner Highlight Accent (Small Frame) -->
+  <path d="M72 74 L72 51 Q72 46 78 46 L102 46" fill="none" stroke="#ff0a0a" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M77 81 L100 81 Q107 81 107 73 L107 58" fill="none" stroke="#ff0a0a" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Cute Smile Face -->
+  <circle cx="80" cy="61" r="4" fill="#000000"/>
+  <circle cx="98" cy="61" r="4" fill="#000000"/>
+  <path d="M79 70 Q89 80 99 70" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round"/>
+</svg>
