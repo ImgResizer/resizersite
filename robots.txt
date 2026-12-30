@@ -1,5 +1,4 @@
-# robots.txt for Next Page Resize
 User-agent: *
 Allow: /
 
-Sitemap: https://imgresizer.github.io/resizersite/sitemap.xml
+Sitemap: https://imageresize.dpdns.org/sitemap.xml
