@@ -271,13 +271,13 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <div class="split-menu hidden" id="splitMenu">
-                <button type="button" id="menuFromComputerBtn">From Computer</button>
+                <button type="button" id="menuFromComputerBtn">From Device</button>
                 <button type="button" id="menuSampleBtn">Try Sample Image</button>
-                <button type="button" id="menuPasteHintBtn">Paste Image (Ctrl + V)</button>
+              
               </div>
             </div>
 
-            <div class="drop-or-text">or, drag and drop images here</div>
+            <div class="drop-or-text">or, drop images here</div>
             <div class="drop-limit-text" id="dropLimitText">
               Max file size: 10 MB. <button type="button" id="dropSignInLink">Sign in</button> for more.
             </div>
@@ -435,7 +435,7 @@
             <li><button type="button" data-tool="pdf">JPG to PDF</button></li>
             <li><button type="button" data-tool="pdf">PNG to PDF</button></li>
           </ul>
-          <a href="#workspace" class="footer-card-foot" data-tool="compress-pdf">Built with ❤️ by Next Page Resize →</a>
+          <a href="#workspace" class="footer-card-foot" data-tool="compress-pdf">Built with by Next Page Resize →</a>
         </div>
 
         <div class="footer-feature-card">
@@ -450,7 +450,7 @@
             <li><button type="button" data-tool="watermark">Watermark Tool</button></li>
             <li><button type="button" data-tool="picker">Color Picker</button></li>
           </ul>
-          <a href="#workspace" class="footer-card-foot" data-tool="bg-remove">Built with ❤️ by Next Page Resize →</a>
+          <a href="#workspace" class="footer-card-foot" data-tool="bg-remove">Built with by Next Page Resize →</a>
         </div>
       </div>
 
@@ -526,13 +526,13 @@
         <div class="field-group">
           <label class="field-label" for="authPassword">
             Password
-            <span id="attemptsInfo" style="color:var(--text-muted);font-weight:500;font-size:0.75rem;">10/10 tries left</span>
+            <span id="attemptsInfo" style="color:var(--text-muted);font-weight:500;font-size:0.75rem;">Limited Tries</span>
           </label>
           <input type="password" id="authPassword" class="input" placeholder="Enter your password" autocomplete="current-password" required>
         </div>
 
         <div class="auth-meta-row">
-          <span style="font-size:0.75rem;">Protected by 10-attempt lockout</span>
+          <span style="font-size:0.75rem;">Protected by 10-attempt </span>
           <button type="button" class="auth-link-btn" id="forgotPwdBtn">Forgot password?</button>
         </div>
 
@@ -540,7 +540,7 @@
       </form>
 
       <p class="security-note">
-        Your images stay 100% private in your browser and are never uploaded to any server.
+        Your images stay 100% private in your browser.
       </p>
     </div>
   </div>
