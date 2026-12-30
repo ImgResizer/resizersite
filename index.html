@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- =====================================================================
+       PRIMARY SEO META TAGS — Next Page Resize
+       ===================================================================== -->
+  <title>Next Page Resize — Free Online Image Resizer, Compressor, Cropper &amp; Converter</title>
+  <meta name="description" content="Next Page Resize is a free online image resizer, bulk photo resizer, image compressor (reduce size in KB), cropper, JPG/PNG/WebP converter, rotate &amp; flip, watermark, and Image to PDF tool. No login required, fast, and 100% private in your browser.">
+  <meta name="keywords" content="next page resize, image resizer, online image resizer, free photo resizer, resize image in kb, resize image to 20kb, resize image to 50kb, resize image to 100kb, bulk image resizer, image compressor online, compress jpg, compress png, crop image online, jpg to png, png to jpg, jpg to webp, webp to jpg, image to pdf converter, passport size photo maker, rotate image online, flip image, watermark image, photo filters online, image color picker, pixel resizer, resize image cm inch mm, no login image resizer, free image editor">
+  <meta name="author" content="Next Page Resize">
+  <meta name="application-name" content="Next Page Resize">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow">
+
+  <!-- =====================================================================
+       SEARCH ENGINE VERIFICATION TAGS
+       Google Search Console aur Bing Webmaster Tools se mila code yahan paste karein!
+       ===================================================================== -->
+  <meta name="google-site-verification" content="PASTE_YOUR_GOOGLE_SEARCH_CONSOLE_CODE_HERE">
+  <meta name="msvalidate.01" content="PASTE_YOUR_BING_WEBMASTER_CODE_HERE">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://imgresizer.github.io/resizersite/">
+
+  <!-- Favicons & PWA Manifest (uses logo.png!) -->
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="shortcut icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Open Graph / Social Sharing (WhatsApp, Facebook, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Next Page Resize">
+  <meta property="og:title" content="Next Page Resize — Free Online Image Resizer &amp; Photo Tools">
+  <meta property="og:description" content="Resize, compress (target KB), crop, convert, rotate, watermark, and convert images to PDF free online. No login, no watermark, 100% browser privacy.">
+  <meta property="og:url" content="https://imgresizer.github.io/resizersite/">
+  <meta property="og:image" content="https://imgresizer.github.io/resizersite/logo.png">
+  <meta property="og:image:alt" content="Next Page Resize Logo">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Next Page Resize — Free Online Image Resizer &amp; Compressor">
+  <meta name="twitter:description" content="Resize photos in px, cm, mm, inch or exact KB. Bulk resize, compress, crop, convert formats, and build PDFs free with zero login.">
+  <meta name="twitter:image" content="https://imgresizer.github.io/resizersite/logo.png">
+
+  <!-- Preconnect Google Fonts (gracefully falls back to system fonts if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- JSZip for Bulk ZIP Downloads (gracefully falls back to direct downloads if offline) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+
+  <!-- Structured Data (JSON-LD) for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Next Page Resize",
+        "url": "https://imgresizer.github.io/resizersite/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript and HTML5 Canvas support.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free online image resizer, bulk resizer, compressor (target KB), cropper, converter, rotate & flip, watermark, filters, color picker, and Image to PDF tool. 100% browser-based with no login required.",
+        "featureList": [
+          "Resize images by pixels, percent, inches, cm, mm, or target KB",
+          "Bulk image resizing with ZIP download",
+          "Image compression with before/after comparison slider",
+          "Interactive image cropping with social media aspect ratios",
+          "Convert between JPG, PNG, WebP, BMP, and ICO formats",
+          "Rotate, straighten, and flip images",
+          "Combine images into a downloadable PDF",
+          "Add text watermarks and photo filters",
+          "Pick HEX, RGB, and HSL colors from any photo"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "name": "Next Page Resize",
+        "url": "https://imgresizer.github.io/resizersite/",
+        "logo": "https://imgresizer.github.io/resizersite/logo.png"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Next Page Resize completely free with no login?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! Every tool on Next Page Resize is 100% free, unlimited, and requires no signup, login, or subscription."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my uploaded images safe and private?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All image resizing, compressing, cropping, converting, and PDF creation happen locally inside your browser using HTML5 Canvas. Your photos are never uploaded to any external server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I resize an image to an exact file size like 20KB, 50KB, or 100KB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the Image Resizer or Image Compressor tool, select the Target KB tab, enter your desired KB limit (e.g., 20, 50, or 100 KB), and click Apply & Download. The smart optimizer automatically adjusts quality and dimensions to hit your target."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I resize images in cm, mm, or inches for printing and passport photos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Choose cm, mm, or in from the unit selector inside the Image Resizer and pick your DPI (72, 96, 150, or 300). You can also use one-click Passport Photo presets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I resize multiple images at the same time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use the Bulk Resizer tool or simply drop multiple images at once, adjust your settings, and download them all individually or inside a single ZIP file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which image formats are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can upload JPG, JPEG, PNG, WebP, GIF, BMP, SVG, and AVIF (depending on browser support), and export to JPG, PNG, WebP, BMP, ICO, or PDF."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Hidden File Input (supports single & multiple images) -->
+  <input type="file" id="fileInput" accept="image/*" multiple class="hidden" aria-label="Upload image files">
+
+  <!-- =====================================================================
+       HEADER / NAVBAR (NO LOGIN BUTTON!)
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Brand Logo (uses logo.png with crisp responsive fit + NPR fallback) -->
+      <a href="#top" class="brand" data-go-home aria-label="Next Page Resize Home">
+        <span class="logo-frame" id="headerLogoFrame">
+          <img
+            src="logo.png"
+            alt="Next Page Resize Logo"
+            class="brand-logo-img"
+            width="42"
+            height="42"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+          >
+          <span class="logo-fallback" style="display:none;">NPR</span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Next Page <span>Resize</span></span>
+          <span class="brand-sub">Free Image Tools</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn" aria-haspopup="true">
+            Image Tools
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="dropdown-panel">
+            <div class="dropdown-grid">
+              <button type="button" class="dropdown-item" data-tool="resize">
+                <span class="di-icon">📐</span>
+                <span class="di-text"><strong>Image Resizer</strong><small>Resize by px, %, cm, in, mm or KB</small></span>
+              </button>
+              <button type="button" class="dropdown-item" data-tool="bulk">
+                <span class="di-icon">🗂️</span>
+                <span class="di-text"><strong>Bulk Resizer</strong><small>Resize many photos &amp; ZIP download</small></span>
+              </button>
+              <button type="button" class="dropdown-item" data-tool="compress">
+                <span class="di-icon">🗜️</span>
+                <span class="di-text"><strong>Image Compressor</strong><small>Shrink JPG/WebP/PNG with slider</small></span>
+              </button>
+              <button type="button" class="dropdown-item" data-tool="crop">
+                <span class="di-icon">✂️</span>
+                <span class="di-text"><strong>Crop Image</strong><small>Drag box &amp; social aspect ratios</small></span>
+              </button>
+              <button type="button" class="dropdown-item" data-tool="rotate">
+                <span class="di-icon">🔄</span>
+                <span class="di-text"><strong>Rotate &amp; Flip</strong><small>90°, custom angle, mirror flip</small></span>
+              </button>
+              <button type="button" class="dropdown-item" data-tool="watermark">
+                <span class="di-icon">💧</span>
+                <span class="di-text"><strong>Add Watermark</strong><small>Custom text, opacity &amp; tiling</small></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn" aria-haspopup="true">
+            Convert
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="dropdown-panel">
+            <button type="button" class="dropdown-item" data-tool="convert" data-preset-format="image/jpeg">
+              <span class="di-icon">🖼️</span>
+              <span class="di-text"><strong>Convert to JPG</strong><small>PNG / WebP / BMP to JPG</small></span>
+            </button>
+            <button type="button" class="dropdown-item" data-tool="convert" data-preset-format="image/png">
+              <span class="di-icon">🧩</span>
+              <span class="di-text"><strong>Convert to PNG</strong><small>Lossless PNG format export</small></span>
+            </button>
+            <button type="button" class="dropdown-item" data-tool="convert" data-preset-format="image/webp">
+              <span class="di-icon">⚡</span>
+              <span class="di-text"><strong>Convert to WebP</strong><small>Modern lightweight web images</small></span>
+            </button>
+            <button type="button" class="dropdown-item" data-tool="pdf">
+              <span class="di-icon">📄</span>
+              <span class="di-text"><strong>Image to PDF</strong><small>Combine photos into one PDF</small></span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="nav-link" data-tool="filters">Filters</button>
+        <button type="button" class="nav-link" data-tool="picker">Color Picker</button>
+        <a href="#presets" class="nav-link">Presets</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <!-- Header Actions: Tool Search + Dark Mode + Mobile Menu -->
+      <div class="header-actions">
+        <div class="tool-search-wrap" id="toolSearchWrap">
+          <span class="tool-search-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input
+            type="search"
+            id="toolSearchInput"
+            class="tool-search-input"
+            placeholder="Search tools, kb, pdf..."
+            autocomplete="off"
+            aria-label="Search image tools and presets"
+          >
+          <span class="tool-search-kbd" aria-hidden="true">/</span>
+          <div id="searchResultsDropdown" class="search-results-dropdown hidden" role="listbox"></div>
+        </div>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle dark or light mode" title="Toggle theme">
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg id="themeIconSun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer hidden" aria-hidden="true">
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head">
+        <span class="brand">
+          <span class="logo-frame">
+            <img src="logo.png" alt="Next Page Resize Logo" class="brand-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+            <span class="logo-fallback" style="display:none;">NPR</span>
+          </span>
+          <span class="brand-name">Next Page <span>Resize</span></span>
+        </span>
+        <button type="button" class="icon-btn" id="closeMobileDrawerBtn" aria-label="Close menu">✕</button>
+      </div>
+
+      <input type="search" id="mobileToolSearch" class="input" placeholder="Search tools (e.g. kb, crop, pdf)..." aria-label="Search tools on mobile">
+
+      <div class="mobile-tool-list" id="mobileToolList"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       HERO SECTION
+       ===================================================================== -->
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <img src="logo.png" alt="" class="hero-badge-logo" onerror="this.style.display='none'">
+            <span>Next Page Resize • 100% Free &amp; Private</span>
+          </div>
+
+          <h1 id="heroTitle">Free Online <span class="gradient-text">Image Resizer</span></h1>
+          <p class="hero-subtitle" id="heroSubtitle">
+            Resize, compress to exact KB, crop, convert, rotate, watermark &amp; create PDFs right inside your browser — fast, unlimited, and zero login required.
+          </p>
+
+          <div class="trust-row">
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              No Login Required
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+              100% Browser Private
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-3 14 4-2 2 8 3-14-4 2Z"/></svg>
+              Instant Processing
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>
+              No Watermark Added
+            </span>
+          </div>
+        </div>
+
+        <!-- Horizontal Tool Switcher Tabs -->
+        <div class="tool-tabs-bar" id="toolTabsBar" role="tablist" aria-label="Image editing tools"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MAIN INTERACTIVE WORKSPACE
+         ===================================================================== -->
+    <section class="workspace-section" id="workspace">
+      <div class="container">
+        <div class="workspace-card">
+
+          <!-- Empty State Dropzone -->
+          <div class="dropzone-wrapper" id="dropzoneWrapper">
+            <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Select or drag and drop images">
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" x2="12" y1="3" y2="15"/>
+                </svg>
+              </div>
+              <h2 id="dropzoneHeading">Select images to resize</h2>
+              <p id="dropzoneSub">Drag &amp; drop photos here, click to browse, or press <strong>Ctrl + V</strong> to paste from clipboard</p>
+
+              <div class="dropzone-actions">
+                <button type="button" class="btn btn-primary btn-lg" id="selectImagesBtn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                  Select Images
+                </button>
+                <button type="button" class="btn btn-secondary btn-lg" id="trySampleBtn">
+                  Try Sample Image
+                </button>
+              </div>
+
+              <div class="dropzone-meta">
+                Supports single or bulk upload • Files stay 100% on your device (never uploaded)
+              </div>
+
+              <div class="format-pills" aria-label="Supported formats">
+                <span class="format-pill">JPG</span>
+                <span class="format-pill">PNG</span>
+                <span class="format-pill">WebP</span>
+                <span class="format-pill">GIF</span>
+                <span class="format-pill">BMP</span>
+                <span class="format-pill">SVG</span>
+                <span class="format-pill">AVIF</span>
+              </div>
+
+              <div class="quick-preset-chips">
+                <span class="chip-label">Quick sizes:</span>
+                <button type="button" class="chip-btn" data-quick-preset="ig-post">Instagram 1080×1080</button>
+                <button type="button" class="chip-btn" data-quick-preset="yt-thumb">YouTube 1280×720</button>
+                <button type="button" class="chip-btn" data-quick-preset="passport-in">Passport 35×45mm</button>
+                <button type="button" class="chip-btn" data-quick-kb="50">Under 50 KB</button>
+                <button type="button" class="chip-btn" data-quick-kb="20">Under 20 KB</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Editor Shell (shown once at least 1 image is loaded) -->
+          <div class="editor-shell hidden" id="editorShell">
+            <!-- Left Preview Stage -->
+            <div class="editor-stage">
+              <div class="stage-toolbar">
+                <div class="stage-toolbar-group">
+                  <span class="file-count-badge" id="fileCountBadge">1 image</span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="addMoreBtn">+ Add More</button>
+                </div>
+                <div class="stage-toolbar-group">
+                  <button type="button" class="btn btn-secondary btn-sm" id="quickRotateLeftBtn" title="Rotate Left 90°">↺ 90°</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="quickRotateRightBtn" title="Rotate Right 90°">↻ 90°</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="quickFlipHBtn" title="Flip Horizontal">⇄ Flip</button>
+                  <button type="button" class="btn btn-danger-soft btn-sm" id="clearAllBtn" title="Clear all images">Clear</button>
+                </div>
+              </div>
+
+              <div class="canvas-area" id="canvasArea">
+                <!-- Dynamic preview / crop box / compare slider / PDF list rendered here -->
+              </div>
+
+              <div class="stats-strip" id="statsStrip">
+                <div class="stat-card">
+                  <small>Original</small>
+                  <strong id="statOriginal">—</strong>
+                </div>
+                <div class="stat-card">
+                  <small>New Output</small>
+                  <strong id="statOutput">—</strong>
+                </div>
+                <div class="stat-card highlight">
+                  <small>Size Change</small>
+                  <strong id="statSavings">—</strong>
+                </div>
+              </div>
+
+              <div class="queue-strip hidden" id="queueStrip" aria-label="Uploaded images queue"></div>
+            </div>
+
+            <!-- Right Controls Sidebar -->
+            <aside class="editor-sidebar" aria-label="Tool settings">
+              <div class="sidebar-scroll" id="sidebarControls">
+                <!-- Dynamically injected by app.js for the active tool -->
+              </div>
+              <div class="sidebar-footer" id="sidebarFooter">
+                <!-- Primary download/export buttons -->
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ALL TOOLS DIRECTORY GRID
+         ===================================================================== -->
+    <section class="content-section alt-bg" id="tools">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Complete Toolkit</span>
+          <h2>All Free Image Tools in One Place</h2>
+          <p>Everything you need to resize, optimize, crop, convert, and edit photos online — no account, no software install, no hidden limits.</p>
+        </div>
+        <div class="tools-grid" id="allToolsGrid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         HOW IT WORKS
+         ===================================================================== -->
+    <section class="content-section" id="how-to">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Simple Workflow</span>
+          <h2>How to Resize an Image in 3 Easy Steps</h2>
+          <p>Process single photos or entire batches in seconds from your laptop, tablet, or smartphone.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">1</div>
+            <h3>Upload or Paste Your Images</h3>
+            <p>Drag &amp; drop one or multiple images into the box above, select files from your device, or press <strong>Ctrl + V</strong> to paste directly.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">2</div>
+            <h3>Choose Size, KB, or Edit Settings</h3>
+            <p>Enter exact pixels, cm, mm, inches, percentage, or a target KB file size (like 20KB, 50KB, or 100KB). Crop, compress, convert, or watermark as needed.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">3</div>
+            <h3>Download Instantly</h3>
+            <p>Preview your exact dimensions and file size before saving. Download a single image, save a combined PDF, or grab your whole batch as a ZIP file.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         WHY CHOOSE NEXT PAGE RESIZE
+         ===================================================================== -->
+    <section class="content-section alt-bg" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Built for Speed &amp; Privacy</span>
+          <h2>Why Use Next Page Resize?</h2>
+          <p>Designed to be cleaner, faster, and strictly private compared to cloud upload converters.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <span class="feat-icon" aria-hidden="true">🔒</span>
+            <h3>100% Client-Side Privacy</h3>
+            <p>Your images never leave your device. Every resize, compression, and conversion runs locally inside your browser.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feat-icon" aria-hidden="true">🚫</span>
+            <h3>No Login, No Watermark</h3>
+            <p>Start editing instantly without creating an account, verifying email, or paying to remove ugly watermarks.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feat-icon" aria-hidden="true">🎯</span>
+            <h3>Exact Target KB Mode</h3>
+            <p>Hit strict upload limits for online forms, exams, visas, and portals (20KB, 50KB, 100KB, 200KB) automatically.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feat-icon" aria-hidden="true">📏</span>
+            <h3>Multiple Measurement Units</h3>
+            <p>Switch seamlessly between pixels (px), percentage (%), inches (in), centimeters (cm), and millimeters (mm) with DPI control.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feat-icon" aria-hidden="true">🗂️</span>
+            <h3>Bulk Processing + ZIP</h3>
+            <p>Upload dozens of photos together, apply uniform size or format settings, and download everything in one click.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feat-icon" aria-hidden="true">📱</span>
+            <h3>Works on Every Device</h3>
+            <p>Fully responsive on Android, iPhone, iPad, Windows, Mac, and Linux with clean light &amp; dark mode support.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         POPULAR PRESETS
+         ===================================================================== -->
+    <section class="content-section" id="presets">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">One-Click Sizes</span>
+          <h2>Popular Social Media, Print &amp; Form Presets</h2>
+          <p>Click any preset below to load its exact dimensions straight into the Next Page Resize tool.</p>
+        </div>
+        <div class="presets-grid" id="presetsShowcaseGrid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         FAQ SECTION
+         ===================================================================== -->
+    <section class="content-section alt-bg" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Got Questions?</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>Everything you should know about resizing, compressing, and converting images with Next Page Resize.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Is Next Page Resize completely free with no login?</summary>
+            <div class="faq-body">Yes! Every tool on Next Page Resize is 100% free, unlimited, and requires no signup, login, or subscription.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Are my uploaded images safe and private?</summary>
+            <div class="faq-body">Yes. All image resizing, compressing, cropping, converting, watermarking, and PDF creation happen locally inside your browser using HTML5 Canvas. Your photos are never uploaded to any external server.</div>
+          </details>
+          <details class="faq-item">
+            <summary>How do I resize an image to 20KB, 50KB, or 100KB?</summary>
+            <div class="faq-body">Open the <strong>Image Resizer</strong> or <strong>Image Compressor</strong>, switch to the <strong>Target KB</strong> tab, type your maximum KB limit (for example 20, 50, or 100), and download. The smart optimizer automatically adjusts quality and dimensions to fit below your limit.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I resize photos in cm, mm, or inches for passport forms &amp; printing?</summary>
+            <div class="faq-body">Yes. Inside the Image Resizer, choose <strong>cm</strong>, <strong>mm</strong>, or <strong>in</strong> from the Unit menu and select your DPI (72, 96, 150, or 300). You can also click the Passport Photo presets directly.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I resize multiple images at once?</summary>
+            <div class="faq-body">Yes! Select or drop multiple images (or open the <strong>Bulk Resizer</strong> tab), set your target dimensions or format, and click <strong>Download All (ZIP)</strong> to save every processed photo together.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Does resizing reduce image quality?</summary>
+            <div class="faq-body">Shrinking images uses high-quality smoothing to stay crisp and sharp. You can also control export quality manually (10%–100%) or export as lossless <strong>PNG</strong> when zero compression is needed.</div>
+          </details>
+          <details class="faq-item">
+            <summary>What happens when I convert a transparent PNG to JPG?</summary>
+            <div class="faq-body">JPG does not support transparency, so Next Page Resize lets you choose a clean background fill color (white by default, or any color you pick) before downloading.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I combine several photos into a single PDF?</summary>
+            <div class="faq-body">Yes. Open the <strong>Image to PDF</strong> tool, upload your images, choose page size (A4, Letter, or Fit Image), orientation, and margins, then download your PDF instantly — completely offline inside the browser.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand" data-go-home>
+            <span class="logo-frame">
+              <img src="logo.png" alt="Next Page Resize Logo" class="brand-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+              <span class="logo-fallback" style="display:none;">NPR</span>
+            </span>
+            <span class="brand-name">Next Page <span>Resize</span></span>
+          </a>
+          <p>Free, fast, and 100% private browser-based image tools. Resize, compress, crop, convert, and edit photos with no login and no watermarks.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Image Tools</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-tool="resize">Image Resizer</button></li>
+            <li><button type="button" data-tool="bulk">Bulk Resizer</button></li>
+            <li><button type="button" data-tool="compress">Image Compressor</button></li>
+            <li><button type="button" data-tool="crop">Crop Image</button></li>
+            <li><button type="button" data-tool="rotate">Rotate &amp; Flip</button></li>
+            <li><button type="button" data-tool="watermark">Watermark Tool</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Convert &amp; More</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-tool="convert" data-preset-format="image/jpeg">Convert to JPG</button></li>
+            <li><button type="button" data-tool="convert" data-preset-format="image/png">Convert to PNG</button></li>
+            <li><button type="button" data-tool="convert" data-preset-format="image/webp">Convert to WebP</button></li>
+            <li><button type="button" data-tool="pdf">Image to PDF</button></li>
+            <li><button type="button" data-tool="filters">Photo Filters</button></li>
+            <li><button type="button" data-tool="picker">Color Picker</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources &amp; Info</h4>
+          <ul class="footer-links">
+            <li><a href="#presets">Size Presets</a></li>
+            <li><a href="#how-to">How It Works</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><button type="button" data-modal="about">About Us</button></li>
+            <li><button type="button" data-modal="privacy">Privacy Policy</button></li>
+            <li><button type="button" data-modal="terms">Terms of Use</button></li>
+            <li><button type="button" data-modal="contact">Contact</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="footerYear">2026</span> <strong>Next Page Resize</strong>. All rights reserved.</span>
+        <span>100% Free • No Login • Processed Locally in Your Browser</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Reusable Info Modal (About / Privacy / Terms / Contact) -->
+  <div id="infoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Info</h3>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Main Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>
