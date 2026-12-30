@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- =====================================================================
+       PRIMARY SEO META TAGS — Next Page Resize
+       ===================================================================== -->
+  <title>Next Page Resize — Free Online Image Resizer, Compressor &amp; Cropper</title>
+  <meta name="description" content="Easily resize, crop, compress (target KB), convert JPG/PNG/WebP/BMP/ICO, rotate, watermark, and create PDFs online for free with Next Page Resize.">
+  <meta name="keywords" content="next page resize, image resizer, online image resizer, free photo resizer, resize image in kb, resize image to 20kb, resize image to 50kb, resize image to 100kb, bulk image resizer, image compressor, crop image, jpg to png, png to jpg, jpg to webp, webp to jpg, image to pdf, passport size photo">
+  <meta name="author" content="Next Page Resize">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#111318">
+  <meta name="google-site-verification" content="PASTE_YOUR_GOOGLE_SEARCH_CONSOLE_CODE_HERE">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://imageresize.dpdns.org/">
+
+  <!-- Favicons & Manifest -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Next Page Resize">
+  <meta property="og:title" content="Next Page Resize — Free Online Image Resizer">
+  <meta property="og:description" content="Easily resize, crop, compress, convert images and create PDFs online for free.">
+  <meta property="og:url" content="https://imageresize.dpdns.org/">
+  <meta property="og:image" content="https://imageresize.dpdns.org/logo.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Next Page Resize — Free Online Image Resizer">
+  <meta name="twitter:description" content="Easily resize, crop, compress, and convert images online for free.">
+  <meta name="twitter:image" content="https://imageresize.dpdns.org/logo.png">
+
+  <!-- =====================================================================
+       GOOGLE ADSENSE VERIFY CODE
+       ===================================================================== -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1301986211804379"
+     crossorigin="anonymous"></script>
+
+  <!-- Font & Main Stylesheet (Single Fixed Black Theme) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- JSZip for Bulk ZIP Downloads -->
+  <script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Next Page Resize",
+    "url": "https://imageresize.dpdns.org/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free online image resizer, bulk resizer, cropper, compressor, format converter, and Image to PDF tool."
+  }
+  </script>
+</head>
+<body>
+  <!-- Hidden File Input (supports images & PDF files for Compress PDF) -->
+  <input type="file" id="fileInput" accept="image/*,application/pdf,.pdf" multiple class="hidden" aria-label="Upload image or PDF files">
+
+  <!-- =====================================================================
+       HEADER / NAVBAR (Matches Screenshot Style)
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Code-Drawn SVG Brand Logo (Matches User's Exact Logo Design) -->
+      <a href="#resize" class="brand" data-tool="resize" aria-label="Next Page Resize Home">
+        <svg class="brand-svg-logo" viewBox="0 0 120 96" role="img" aria-hidden="true">
+          <rect x="6" y="6" width="76" height="62" rx="14" ry="14" fill="#ffffff" stroke="#000000" stroke-width="5"/>
+          <path d="M16 54 L16 20 Q16 14 23 14 L64 14" fill="none" stroke="#ff0a0a" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M22 61 L64 61" fill="none" stroke="#ff0a0a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M29 22 C27 38, 36 45, 48 45 L48 53 L64 41 L48 29 L48 37 C40 37, 34 32, 29 22 Z" fill="#ff0a0a" stroke="#000000" stroke-width="3.2" stroke-linejoin="round"/>
+          <rect x="64" y="38" width="50" height="50" rx="12" ry="12" fill="#ffffff" stroke="#000000" stroke-width="5"/>
+          <path d="M72 74 L72 51 Q72 46 78 46 L102 46" fill="none" stroke="#ff0a0a" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M77 81 L100 81 Q107 81 107 73 L107 58" fill="none" stroke="#ff0a0a" stroke-width="3.6" stroke-linecap="round"/>
+          <circle cx="80" cy="61" r="4" fill="#000000"/>
+          <circle cx="98" cy="61" r="4" fill="#000000"/>
+          <path d="M79 70 Q89 80 99 70" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Next Page <span>Resize</span></span>
+      </a>
+
+      <!-- Primary Dropdown Navigation (Screenshot Layout) -->
+      <nav class="main-nav" aria-label="Main tools navigation">
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn" aria-haspopup="true">
+            Resize
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="dropdown-panel">
+            <button type="button" class="dropdown-item" data-tool="resize">Image Resizer</button>
+            <button type="button" class="dropdown-item" data-tool="bulk">Bulk Resize</button>
+            <button type="button" class="dropdown-item" data-tool="resize" data-preset-format="image/png">Resize PNG</button>
+            <button type="button" class="dropdown-item" data-tool="resize" data-preset-format="image/jpeg">Resize JPG</button>
+            <button type="button" class="dropdown-item" data-tool="resize" data-preset-format="image/webp">Resize WebP</button>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn" aria-haspopup="true">
+            Crop
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="dropdown-panel">
+            <button type="button" class="dropdown-item" data-tool="crop">Crop Image</button>
+            <button type="button" class="dropdown-item" data-tool="crop" data-crop-preset="1:1">1:1 Square Crop</button>
+            <button type="button" class="dropdown-item" data-tool="crop" data-crop-preset="16:9">16:9 Thumbnail Crop</button>
+            <button type="button" class="dropdown-item" data-tool="crop" data-crop-preset="35:45">Passport Crop</button>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn" aria-haspopup="true">
+            Compress
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="dropdown-panel">
+            <button type="button" class="dropdown-item" data-tool="compress">Image Compressor</button>
+            <button type="button" class="dropdown-item" data-quick-kb="20">Compress to 20 KB</button>
+            <button type="button" class="dropdown-item" data-quick-kb="50">Compress to 50 KB</button>
+            <button type="button" class="dropdown-item" data-quick-kb="100">Compress to 100 KB</button>
+            <button type="button" class="dropdown-item" data-tool="compress-pdf">Compress PDF File</button>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn" aria-haspopup="true">
+            Convert
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="dropdown-panel">
+            <button type="button" class="dropdown-item" data-tool="convert" data-convert-format="image/jpeg">Convert to JPG</button>
+            <button type="button" class="dropdown-item" data-tool="convert" data-convert-format="image/png">Convert to PNG</button>
+            <button type="button" class="dropdown-item" data-tool="convert" data-convert-format="image/webp">Convert to WebP</button>
+            <button type="button" class="dropdown-item" data-tool="convert" data-convert-format="image/bmp">Convert to BMP</button>
+            <button type="button" class="dropdown-item" data-tool="convert" data-convert-format="image/x-icon">Convert to ICO</button>
+            <button type="button" class="dropdown-item" data-tool="pdf">Image to PDF</button>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn" aria-haspopup="true">
+            More
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="dropdown-panel">
+            <button type="button" class="dropdown-item" data-tool="bg-remove">Remove Background</button>
+            <button type="button" class="dropdown-item" data-tool="rotate">Rotate &amp; Flip</button>
+            <button type="button" class="dropdown-item" data-tool="watermark">Add Watermark</button>
+            <button type="button" class="dropdown-item" data-tool="filters">Photo Filters</button>
+            <button type="button" class="dropdown-item" data-tool="picker">Color Picker</button>
+            <a href="faq.html" class="dropdown-item">FAQ</a>
+          </div>
+        </div>
+
+        <a href="pricing.html" class="nav-dropdown-btn" style="text-decoration:none;">Pricing</a>
+      </nav>
+
+      <!-- Right Actions: Compact Search + Sign In / Account -->
+      <div class="header-actions">
+        <div class="tool-search-wrap" id="toolSearchWrap">
+          <span class="tool-search-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input type="search" id="toolSearchInput" class="tool-search-input" placeholder="Search tools..." autocomplete="off" aria-label="Search tools">
+          <div id="searchResultsDropdown" class="search-results-dropdown hidden" role="listbox"></div>
+        </div>
+
+        <!-- Logged Out Button -->
+        <button type="button" class="auth-nav-btn" id="openAuthBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="auth-label">Sign In</span>
+        </button>
+
+        <!-- Logged In User Menu -->
+        <div class="user-menu-wrap hidden" id="userMenuWrap">
+          <button type="button" class="auth-nav-btn" id="userMenuBtn">
+            <span class="user-avatar" id="userAvatar">U</span>
+            <span class="auth-label" id="userNameShort">Account</span>
+          </button>
+          <div class="user-dropdown hidden" id="userDropdown">
+            <div class="user-dropdown-info">
+              <strong id="userMenuName">User</strong>
+              <small id="userMenuEmail">email@example.com</small>
+            </div>
+            <button type="button" class="logout-btn" id="logoutBtn">Sign Out</button>
+          </div>
+        </div>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer hidden" aria-hidden="true">
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head">
+        <span class="brand-name">Next Page <span>Resize</span></span>
+        <button type="button" class="icon-btn" id="closeMobileDrawerBtn" aria-label="Close menu">✕</button>
+      </div>
+      <input type="search" id="mobileToolSearch" class="input" placeholder="Search tools...">
+      <div class="mobile-tool-list" id="mobileToolList"></div>
+      <div class="divider"></div>
+      <button type="button" class="btn btn-primary btn-block" id="mobileAuthBtn">Sign In / Sign Up</button>
+      <div class="mobile-tool-list">
+        <a href="pricing.html">Pricing (All Free)</a>
+        <a href="about.html">About</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN SIMPLE WORKSPACE (NO FAQ / NO CLUTTER!)
+       ===================================================================== -->
+  <main>
+    <section class="main-section" id="workspace">
+      <div class="container">
+        <div class="hero-simple">
+          <h1 id="heroTitle">Image Resizer</h1>
+          <p id="heroSubtitle">Easily resize images online for free.</p>
+        </div>
+
+        <!-- Optional Responsive AdSense Slot -->
+        <div class="ad-slot" aria-label="Advertisement"></div>
+
+        <!-- Screenshot Blue Dashed Dropzone -->
+        <div class="dropzone-outer" id="dropzoneWrapper">
+          <div class="dropzone-inner" id="dropzone" role="button" tabindex="0" aria-label="Select or drag and drop images">
+            <svg class="drop-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="m21 15-5-5L5 21"/>
+            </svg>
+
+            <!-- Charcoal Split Button (Select Images | v) -->
+            <div class="split-btn-wrap" id="splitBtnWrap">
+              <button type="button" class="split-btn-main" id="selectImagesBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="14" height="14" rx="2"/>
+                  <path d="M17 8h4v13H8v-4"/>
+                  <path d="M10 7v6"/><path d="M7 10h6"/>
+                </svg>
+                Select Images
+              </button>
+              <button type="button" class="split-btn-arrow" id="splitArrowBtn" aria-label="More upload options" aria-haspopup="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="split-menu hidden" id="splitMenu">
+                <button type="button" id="menuFromComputerBtn">From Computer</button>
+                <button type="button" id="menuSampleBtn">Try Sample Image</button>
+                <button type="button" id="menuPasteHintBtn">Paste Image (Ctrl + V)</button>
+              </div>
+            </div>
+
+            <div class="drop-or-text">or, drag and drop images here</div>
+            <div class="drop-limit-text" id="dropLimitText">
+              Max file size: 10 MB. <button type="button" id="dropSignInLink">Sign in</button> for more.
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Editor Shell (Shown when at least 1 image is uploaded) -->
+        <div class="editor-shell hidden" id="editorShell">
+          <div class="editor-stage">
+            <div class="stage-toolbar">
+              <div class="stage-toolbar-group">
+                <span class="file-count-badge" id="fileCountBadge">1 image</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="addMoreBtn">+ Add More</button>
+              </div>
+              <div class="stage-toolbar-group">
+                <button type="button" class="btn btn-secondary btn-sm" id="quickRotateLeftBtn" title="Rotate Left 90°">↺ 90°</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="quickRotateRightBtn" title="Rotate Right 90°">↻ 90°</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="quickFlipHBtn" title="Flip Horizontal">⇄ Flip</button>
+                <button type="button" class="btn btn-danger-soft btn-sm" id="clearAllBtn">Clear</button>
+              </div>
+            </div>
+
+            <div class="canvas-area" id="canvasArea"></div>
+
+            <div class="stats-strip">
+              <div class="stat-card">
+                <small>Original</small>
+                <strong id="statOriginal">—</strong>
+              </div>
+              <div class="stat-card">
+                <small>New Output</small>
+                <strong id="statOutput">—</strong>
+              </div>
+              <div class="stat-card highlight">
+                <small>Size Change</small>
+                <strong id="statSavings">—</strong>
+              </div>
+            </div>
+
+            <div class="queue-strip hidden" id="queueStrip"></div>
+          </div>
+
+          <aside class="editor-sidebar" aria-label="Tool settings">
+            <div class="sidebar-scroll" id="sidebarControls"></div>
+            <div class="sidebar-footer" id="sidebarFooter"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <!-- =====================================================================
+         6-ICON FEATURES GRID (Matches Reference Screenshot)
+         ===================================================================== -->
+    <section class="features-section" aria-label="Features">
+      <div class="container">
+        <div class="features-grid-6">
+          <div class="feat-item">
+            <svg class="feat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="m3 16 5-5 4 4 4-4 5 5"/>
+              <path d="M14 7h3v3"/>
+            </svg>
+            <h3>Perfect quality</h3>
+            <p>Resize and optimize your photos online while keeping sharp, clean visual quality.</p>
+          </div>
+
+          <div class="feat-item">
+            <svg class="feat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            <h3>Lightning Fast</h3>
+            <p>Instant processing right inside your browser with zero server wait or upload queues.</p>
+          </div>
+
+          <div class="feat-item">
+            <svg class="feat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m14.5 3.5 6 6"/>
+              <path d="M3 21l3-1 13-13-2-2L4 18l-1 3Z"/>
+              <path d="M3 7l4-4 14 14-4 4Z" opacity="0.5"/>
+            </svg>
+            <h3>Easy To Use</h3>
+            <p>Simply drop your image or PDF, enter your target size or KB limit, and download instantly.</p>
+          </div>
+
+          <div class="feat-item">
+            <svg class="feat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18h6"/>
+              <path d="M10 22h4"/>
+              <path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2Z"/>
+            </svg>
+            <h3>Works Anywhere</h3>
+            <p>Next Page Resize is browser-based — no install needed on Windows, Mac, Linux, or mobile.</p>
+          </div>
+
+          <div class="feat-item">
+            <svg class="feat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <h3>Privacy Guaranteed</h3>
+            <p>Your images and PDFs are processed locally on your device and never uploaded to any server.</p>
+          </div>
+
+          <div class="feat-item">
+            <svg class="feat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z"/>
+            </svg>
+            <h3>It's Free</h3>
+            <p>All tools are currently 100% free to use with no software install and zero watermarks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       RICH DARK CATEGORIZED FOOTER (Matches Reference Screenshots)
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div class="footer-col">
+          <h4>Image Tools</h4>
+          <ul class="footer-col-list">
+            <li><button type="button" data-tool="resize">Image Resizer</button></li>
+            <li><button type="button" data-tool="bulk">Bulk Image Resizer</button></li>
+            <li><button type="button" data-tool="compress">Image Compressor</button></li>
+            <li><button type="button" data-tool="crop">Crop Image</button></li>
+            <li><button type="button" data-tool="rotate">Flip &amp; Rotate Image</button></li>
+            <li><button type="button" data-tool="watermark">Add Watermark</button></li>
+            <li><button type="button" data-tool="filters">Photo Filters</button></li>
+            <li><button type="button" data-tool="picker">Color Picker</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Convert</h4>
+          <ul class="footer-col-list">
+            <li><button type="button" data-tool="convert">Image Converter</button></li>
+            <li><button type="button" data-tool="convert" data-convert-format="image/jpeg">PNG to JPG</button></li>
+            <li><button type="button" data-tool="convert" data-convert-format="image/png">JPG to PNG</button></li>
+            <li><button type="button" data-tool="convert" data-convert-format="image/webp">Convert to WebP</button></li>
+            <li><button type="button" data-tool="convert" data-convert-format="image/bmp">Convert to BMP</button></li>
+            <li><button type="button" data-tool="convert" data-convert-format="image/x-icon">Convert to ICO</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-feature-card">
+          <div class="footer-card-head">
+            <h4>PDF Tools</h4>
+            <span class="badge-new">NEW</span>
+          </div>
+          <ul class="footer-col-list">
+            <li><button type="button" data-tool="compress-pdf">Compress PDF</button></li>
+            <li><button type="button" data-tool="pdf">Image to PDF</button></li>
+            <li><button type="button" data-tool="pdf">JPG to PDF</button></li>
+            <li><button type="button" data-tool="pdf">PNG to PDF</button></li>
+          </ul>
+          <a href="#workspace" class="footer-card-foot" data-tool="compress-pdf">Built with ❤️ by Next Page Resize →</a>
+        </div>
+
+        <div class="footer-feature-card">
+          <div class="footer-card-head">
+            <h4>Smart Editing</h4>
+            <span class="badge-new">NEW</span>
+          </div>
+          <ul class="footer-col-list">
+            <li><button type="button" data-tool="bg-remove">Remove Background</button></li>
+            <li><button type="button" data-tool="bg-remove">White Background</button></li>
+            <li><button type="button" data-tool="filters">Photo Filters</button></li>
+            <li><button type="button" data-tool="watermark">Watermark Tool</button></li>
+            <li><button type="button" data-tool="picker">Color Picker</button></li>
+          </ul>
+          <a href="#workspace" class="footer-card-foot" data-tool="bg-remove">Built with ❤️ by Next Page Resize →</a>
+        </div>
+      </div>
+
+      <div class="footer-mid-grid">
+        <div class="footer-col">
+          <h4>Quick Presets</h4>
+          <div class="footer-presets-two footer-col-list">
+            <button type="button" data-quick-kb="20">Compress to 20 KB</button>
+            <button type="button" data-tool="crop" data-crop-preset="1:1">1:1 Square Crop</button>
+            <button type="button" data-quick-kb="50">Compress to 50 KB</button>
+            <button type="button" data-tool="crop" data-crop-preset="16:9">16:9 Thumbnail</button>
+            <button type="button" data-quick-kb="100">Compress to 100 KB</button>
+            <button type="button" data-tool="crop" data-crop-preset="35:45">Passport Crop</button>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>About</h4>
+          <div class="footer-inline-links">
+            <a href="contact.html">Contact Us</a>
+            <a href="about.html">About</a>
+            <a href="faq.html">FAQ</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="privacy-policy.html">Privacy</a>
+            <a href="terms.html">Terms</a>
+            <a href="admin.html">Admin</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>© <span id="footerYear">2026</span> <strong>Next Page Resize</strong> <a href="https://imageresize.dpdns.org/" class="ver-link">v1.0</a>. All rights reserved.</span>
+        <span>imageresize.dpdns.org • All Tools Free</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       AUTH MODAL (Google Login + Email/Password + 10-Attempt Lockout)
+       ===================================================================== -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="authModalTitle">Sign in to Next Page Resize</h2>
+        <button type="button" class="icon-btn" id="closeAuthModalBtn" aria-label="Close login dialog">✕</button>
+      </div>
+
+      <button type="button" class="google-btn" id="googleSignInBtn">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/>
+          <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+          <path fill="#4CAF50" d="M24 44c5.2 0 10-2 13.6-5.2l-6.3-5.2C29.3 35.1 26.8 36 24 36c-5.3 0-9.7-3.4-11.3-8.1l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+          <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4 5.5l6.3 5.2C41.4 35.2 44 30.1 44 24c0-1.3-.1-2.4-.4-3.5z"/>
+        </svg>
+        Continue with Google
+      </button>
+
+      <div class="or-divider">or use email</div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="authTabLogin">Sign In</button>
+        <button type="button" class="auth-tab" id="authTabSignup">Create Account</button>
+      </div>
+
+      <div id="authAlert" class="auth-alert hidden" role="alert"></div>
+
+      <form id="authForm" class="auth-form" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="authEmail">Email Address</label>
+          <input type="email" id="authEmail" class="input" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="authPassword">
+            Password
+            <span id="attemptsInfo" style="color:var(--text-muted);font-weight:500;font-size:0.75rem;">10/10 tries left</span>
+          </label>
+          <input type="password" id="authPassword" class="input" placeholder="Enter your password" autocomplete="current-password" required>
+        </div>
+
+        <div class="auth-meta-row">
+          <span style="font-size:0.75rem;">Protected by 10-attempt lockout</span>
+          <button type="button" class="auth-link-btn" id="forgotPwdBtn">Forgot password?</button>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block" id="authSubmitBtn">Sign In with Email</button>
+      </form>
+
+      <p class="security-note">
+        Your images stay 100% private in your browser and are never uploaded to any server.
+      </p>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Main Tools Script -->
+  <script src="app.js"></script>
+  <!-- Firebase Analytics + Secure Auth Module -->
+  <script type="module" src="firebase-auth.js"></script>
+</body>
+</html>
