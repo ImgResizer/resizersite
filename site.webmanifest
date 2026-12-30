@@ -1,0 +1,23 @@
+{
+  "name": "Next Page Resize",
+  "short_name": "NextPageResize",
+  "description": "Free online image resizer, compressor, cropper, converter, and Image to PDF tool. No login required and 100% private in your browser.",
+  "id": "/resizersite/",
+  "start_url": "https://imgresizer.github.io/resizersite/",
+  "scope": "https://imgresizer.github.io/resizersite/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "https://imgresizer.github.io/resizersite/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://imgresizer.github.io/resizersite/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
