@@ -1528,6 +1528,78 @@ input[type="range"]::-moz-range-thumb {
 .toast.success { background: #059669; border-color: #10b981; }
 .toast.error { background: #b91c1c; border-color: #ef4444; }
 
+/* Guides & Helpful Content Section (AdSense-Friendly, Clean Dark Theme) */
+.guides-section {
+  padding: 20px 0 64px;
+  background: var(--bg);
+}
+
+.guides-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  border-top: 1px solid var(--border);
+  padding-top: 48px;
+}
+
+.guides-wrap h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.guides-intro {
+  max-width: 740px;
+  margin: 0 auto 30px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 34px;
+}
+
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.guide-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.guide-card h3 { font-size: 1.02rem; color: #ffffff; line-height: 1.35; }
+.guide-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; flex: 1; }
+.guide-card span { font-size: 0.84rem; font-weight: 700; color: #7997f8; }
+
+.sizes-table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  overflow-x: auto;
+}
+
+.sizes-table-wrap h3 { font-size: 1.08rem; color: #ffffff; margin-bottom: 12px; }
+.sizes-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.sizes-table th, .sizes-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+.sizes-table th { color: #ffffff; font-weight: 700; background: var(--surface-alt); }
+.sizes-table td { color: var(--text-secondary); }
+.sizes-table tr:last-child td { border-bottom: none; }
+
 /* Responsive */
 @media (max-width: 1024px) {
   .editor-shell { grid-template-columns: 1fr; }
