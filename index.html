@@ -13,7 +13,6 @@
   <meta name="author" content="Next Page Resize">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#111318">
-  <meta name="google-site-verification" content="PASTE_YOUR_GOOGLE_SEARCH_CONSOLE_CODE_HERE">
 
   <!-- Canonical URL -->
   <link rel="canonical" href="https://imageresize.dpdns.org/">
@@ -229,7 +228,6 @@
         <a href="privacy-policy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Use</a>
         <a href="contact.html">Contact</a>
-        <a href="admin.html">Admin</a>
       </div>
     </div>
   </div>
@@ -244,9 +242,6 @@
           <h1 id="heroTitle">Image Resizer</h1>
           <p id="heroSubtitle">Easily resize images online for free.</p>
         </div>
-
-        <!-- Optional Responsive AdSense Slot -->
-        <div class="ad-slot" aria-label="Advertisement"></div>
 
         <!-- Screenshot Blue Dashed Dropzone -->
         <div class="dropzone-outer" id="dropzoneWrapper">
@@ -271,13 +266,13 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <div class="split-menu hidden" id="splitMenu">
-                <button type="button" id="menuFromComputerBtn">From Device</button>
+                <button type="button" id="menuFromComputerBtn">From Computer</button>
                 <button type="button" id="menuSampleBtn">Try Sample Image</button>
-              
+                <button type="button" id="menuPasteHintBtn">Paste Image (Ctrl + V)</button>
               </div>
             </div>
 
-            <div class="drop-or-text">or, drop images here</div>
+            <div class="drop-or-text">or, drag and drop images here</div>
             <div class="drop-limit-text" id="dropLimitText">
               Max file size: 10 MB. <button type="button" id="dropSignInLink">Sign in</button> for more.
             </div>
@@ -390,6 +385,94 @@
         </div>
       </div>
     </section>
+    <!-- =====================================================================
+         HELPFUL GUIDES & QUICK SIZE REFERENCE (Original Content Below Fold)
+         ===================================================================== -->
+    <section class="guides-section" id="guides" aria-label="Image Editing Guides">
+      <div class="container">
+        <div class="guides-wrap">
+          <h2>How to Resize &amp; Optimize Images Online</h2>
+          <p class="guides-intro">
+            <strong>Next Page Resize</strong> lets you resize, crop, compress, convert formats, remove solid backgrounds, add watermarks, and shrink PDF files directly inside your browser. Every operation runs locally using HTML5 Canvas — your files are never sent to a remote server, so both personal photos and official documents stay private. Use exact pixel dimensions, print units (cm, mm, inches with DPI), or the smart Target KB optimizer for online forms and portals.
+          </p>
+
+          <div class="guides-grid">
+            <a href="guide-resize-to-kb.html" class="guide-card">
+              <h3>How to Resize an Image to 20 KB, 50 KB, or 100 KB</h3>
+              <p>Step-by-step guide to meeting strict upload limits for job applications, exam portals, and visa forms without making photos blurry.</p>
+              <span>Read Guide →</span>
+            </a>
+            <a href="guide-jpg-vs-png-vs-webp.html" class="guide-card">
+              <h3>JPG vs PNG vs WebP: Which Format Should You Use?</h3>
+              <p>Compare file size, transparency, sharpness, and browser support so you always export your images in the best format.</p>
+              <span>Read Guide →</span>
+            </a>
+            <a href="guide-passport-photo-sizes.html" class="guide-card">
+              <h3>Passport &amp; Visa Photo Size Guide (India, US, UK, EU)</h3>
+              <p>Exact dimensions in millimeters, inches, and pixels at 300 DPI for standard passport photos, ID cards, and scanned signatures.</p>
+              <span>Read Guide →</span>
+            </a>
+            <a href="guide-compress-pdf.html" class="guide-card">
+              <h3>How to Compress a PDF File Safely in Your Browser</h3>
+              <p>Learn how client-side PDF compression works, how to pick the right DPI scale, and when scanned documents shrink the most.</p>
+              <span>Read Guide →</span>
+            </a>
+          </div>
+
+          <div class="sizes-table-wrap">
+            <h3>Common Image Size Reference</h3>
+            <table class="sizes-table">
+              <thead>
+                <tr>
+                  <th>Use Case</th>
+                  <th>Recommended Size</th>
+                  <th>Best Format</th>
+                  <th>Typical Target Size</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Instagram Square Post</td>
+                  <td>1080 × 1080 px (1:1)</td>
+                  <td>JPG / PNG</td>
+                  <td>Under 1 MB</td>
+                </tr>
+                <tr>
+                  <td>Instagram Story / Reel</td>
+                  <td>1080 × 1920 px (9:16)</td>
+                  <td>JPG</td>
+                  <td>Under 1 MB</td>
+                </tr>
+                <tr>
+                  <td>YouTube Thumbnail</td>
+                  <td>1280 × 720 px (16:9)</td>
+                  <td>JPG / PNG</td>
+                  <td>Under 2 MB</td>
+                </tr>
+                <tr>
+                  <td>Passport Photo (India / EU)</td>
+                  <td>35 × 45 mm @ 300 DPI</td>
+                  <td>JPG</td>
+                  <td>20 KB – 100 KB</td>
+                </tr>
+                <tr>
+                  <td>US Passport / Visa Photo</td>
+                  <td>2 × 2 in (600 × 600 px)</td>
+                  <td>JPG</td>
+                  <td>Under 240 KB</td>
+                </tr>
+                <tr>
+                  <td>Website Hero / Blog Image</td>
+                  <td>1200 × 675 px (16:9)</td>
+                  <td>WebP</td>
+                  <td>50 KB – 150 KB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- =====================================================================
@@ -435,7 +518,7 @@
             <li><button type="button" data-tool="pdf">JPG to PDF</button></li>
             <li><button type="button" data-tool="pdf">PNG to PDF</button></li>
           </ul>
-          <a href="#workspace" class="footer-card-foot" data-tool="compress-pdf">Built with by Next Page Resize →</a>
+          <a href="#workspace" class="footer-card-foot" data-tool="compress-pdf">Built with ❤️ by Next Page Resize →</a>
         </div>
 
         <div class="footer-feature-card">
@@ -450,7 +533,7 @@
             <li><button type="button" data-tool="watermark">Watermark Tool</button></li>
             <li><button type="button" data-tool="picker">Color Picker</button></li>
           </ul>
-          <a href="#workspace" class="footer-card-foot" data-tool="bg-remove">Built with by Next Page Resize →</a>
+          <a href="#workspace" class="footer-card-foot" data-tool="bg-remove">Built with ❤️ by Next Page Resize →</a>
         </div>
       </div>
 
@@ -472,11 +555,11 @@
           <div class="footer-inline-links">
             <a href="contact.html">Contact Us</a>
             <a href="about.html">About</a>
+            <a href="guide-resize-to-kb.html">Guides</a>
             <a href="faq.html">FAQ</a>
             <a href="pricing.html">Pricing</a>
             <a href="privacy-policy.html">Privacy</a>
             <a href="terms.html">Terms</a>
-            <a href="admin.html">Admin</a>
           </div>
         </div>
       </div>
@@ -526,13 +609,13 @@
         <div class="field-group">
           <label class="field-label" for="authPassword">
             Password
-            <span id="attemptsInfo" style="color:var(--text-muted);font-weight:500;font-size:0.75rem;">Limited Tries</span>
+            <span id="attemptsInfo" style="color:var(--text-muted);font-weight:500;font-size:0.75rem;">10/10 tries left</span>
           </label>
           <input type="password" id="authPassword" class="input" placeholder="Enter your password" autocomplete="current-password" required>
         </div>
 
         <div class="auth-meta-row">
-          <span style="font-size:0.75rem;">Protected by 10-attempt </span>
+          <span style="font-size:0.75rem;">Protected by 10-attempt lockout</span>
           <button type="button" class="auth-link-btn" id="forgotPwdBtn">Forgot password?</button>
         </div>
 
@@ -540,7 +623,7 @@
       </form>
 
       <p class="security-note">
-        Your images stay 100% private in your browser.
+        Your images stay 100% private in your browser and are never uploaded to any server.
       </p>
     </div>
   </div>
